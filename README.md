@@ -41,7 +41,7 @@ of named binders.
 For $k = 1$ the statement is Erdős's theorem on Sidon sets. The set $A$ may contain $0$, which
 changes nothing, since the count starts at $1$. Lean's `liminf` on $\mathbb{R}$ is $0$ by convention
 when the set of eventual lower bounds is unbounded; here the ratio is bounded, because
-$|A \cap [1,N]|^{2k} \le (2k)!\,(2kN + 1)$, so `liminf` has its usual meaning.
+$|A \cap [1,N]|^{2k} \le (2k)!\thinspace (2kN + 1)$, so `liminf` has its usual meaning.
 
 ## Layout
 
@@ -55,20 +55,20 @@ $|A \cap [1,N]|^{2k} \le (2k)!\,(2kN + 1)$, so `liminf` has its usual meaning.
 
 ## The proof
 
-The proof follows Rackham and Šarka (*$B_h$ sequences in higher dimensions*, 2010, Theorem 3.1,
+The proof follows Rackham and Šarka ($B_h$ sequences in higher dimensions, 2010, Theorem 3.1,
 case $d = 1$), adapted to the statement $\liminf = 0$. Write $h = 2k$ and suppose that
 $A(N)^h \ge \delta N$ for all large $N$, where $A(N) = |A \cap [1,N]|$ and $\delta > 0$.
 
 1. A trivial bound. The $h$-multisets of $A \cap [1,N]$ have distinct sums at most $hN$, so
-   $A(N)^h \le h!\,(hN + 1)$ (`Count.lean`).
+   $A(N)^h \le h!\thinspace (hN + 1)$ (`Count.lean`).
 2. Blocks. Fix $v$ and put $n = v^{2k-1}$. Sort the $k$-multisets of $A \cap [1, vn]$ into blocks
    by $\lfloor \Sigma X / (kn + 1) \rfloor$ and let $c_i$ be the size of block $i$. The first $j$
    blocks contain every $k$-multiset of $A \cap [1, jn]$, so
-   $(c_0 + \dots + c_{j-1})^2 \ge (\delta n / k!^2)\, j$ for $1 \le j \le v$.
+   $(c_0 + \dots + c_{j-1})^2 \ge (\delta n / k!^2)\thinspace  j$ for $1 \le j \le v$.
 3. An energy bound. $\sum_i c_i^2 \le K n$ with $K$ depending only on $k$: two multisets in one block
    with no common element are determined by the difference of their sums, by the $B_{2k}$ property;
    pairs with a common element are few by step 1 (`Energy.lean`).
-4. Summation by parts. Steps 2 and 3 give $\delta H_v \le 4\,k!^2 K$ for every large $v$, where $H_v$
+4. Summation by parts. Steps 2 and 3 give $\delta H_v \le 4\thinspace k!^2 K$ for every large $v$, where $H_v$
    is the $v$-th harmonic number (`Analytic.lean`). This is false, so for every $\varepsilon > 0$
    the ratio is below $\varepsilon$ infinitely often, and the `liminf` is $0$ (`Proof.lean`).
 
@@ -108,11 +108,11 @@ before any proving. See `formalization.yaml` for details.
 
 - S. Chen, *On Sidon sequences of even orders*, Acta Arith. 64 (1993), 325–330.
   [doi:10.4064/aa-64-4-325-330](https://doi.org/10.4064/aa-64-4-325-330)
-- S. Chen, *A note on $B_{2k}$ sequences*, J. Number Theory 56 (1996), 1–3.
+- S. Chen, A note on $B_{2k}$ sequences, J. Number Theory 56 (1996), 1–3.
   [doi:10.1006/jnth.1996.0001](https://doi.org/10.1006/jnth.1996.0001)
-- J. C. M. Nash, *On $B_4$-sequences*, Canad. Math. Bull. 32 (1989), 446–449.
+- J. C. M. Nash, On $B_4$-sequences, Canad. Math. Bull. 32 (1989), 446–449.
   [doi:10.4153/CMB-1989-064-2](https://doi.org/10.4153/CMB-1989-064-2)
-- L. Rackham and P. Šarka, *$B_h$ sequences in higher dimensions*, Electron. J. Combin. 17 (2010),
+- L. Rackham and P. Šarka, $B_h$ sequences in higher dimensions, Electron. J. Combin. 17 (2010),
   R35. [doi:10.37236/306](https://doi.org/10.37236/306)
 - [Erdős problem #41](https://www.erdosproblems.com/41)
 
